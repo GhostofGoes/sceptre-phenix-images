@@ -1,4 +1,4 @@
-.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev e2e caldera
+.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev e2e caldera grafana
 
 .ONESHELL: # for heredoc and exit
 # With .ONESHELL a recipe is one shell script, so make only sees its last
@@ -140,6 +140,14 @@ docker-hello-world:
 	@$(CHECK_IMAGE)
 	@$(CHECK_TAR)
 	@$(PHENIX) image create -T $(WORKDIR)/scripts/atomic/docker.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
+	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
+
+# Build grafana.qc2		-- Ubuntu Noble, Grafana, Loki, Elasticsearch 8 (wind turbine dashboard node)
+grafana:
+	@$(CHECK_IMAGE)
+	@$(CHECK_TAR)
+	@$(PHENIX) image create -r noble -s 50G -P gpg -T $(WORKDIR)/scripts/grafana.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
 	@$(PHENIX_IMAGE_BUILD)
 	@$(INJECT_MINICCC)
 

@@ -45,6 +45,7 @@ jobs:
             vyos,
             minirouter,
             ubuntu-soaptools,
+            grafana,
             bennu-dev,
             caldera
           ]
@@ -198,6 +199,7 @@ jobs:
             vyos,
             minirouter,
             ubuntu-soaptools,
+            grafana,
             bennu-dev,
             caldera
           ]
