@@ -61,7 +61,8 @@ jobs:
             vyos,
             minirouter,
             ubuntu-soaptools,
-            bennu-dev
+            bennu-dev,
+            caldera
           ]
     name: Delete Untagged Images
     runs-on: ubuntu-latest

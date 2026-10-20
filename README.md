@@ -185,6 +185,7 @@ the Makefile are shown below.
 | soaptools | Ubuntu / jammy | filebeat,zeek,msf | preconfigured image for the [soap-hil topology](https://github.com/sandialabs/sceptre-phenix-topologies/tree/main/soap-hil) | :white_check_mark:  |
 | kali-purple | Kali / kali-rolling | Kali Purple, [Malcolm](https://github.com/idaholab/Malcolm) v26.12.0, Suricata, Docker, [parseus](https://github.com/sandialabs/parseus), [PEAT](https://github.com/sandialabs/PEAT) | Malcolm is on port 443 and parseus on 8443. Both install on first boot. See `scripts/kali-purple.sh` for options. 8+ cores, 32 GB RAM, 160G disk | :white_check_mark: |
 | bennu-dev | Ubuntu / jammy | Bennu, Brash, VS Code, xrdp, Remmina, GNOME Web, Wireshark, Nmap | A modified version of the bennu image used for developing and troubleshooting bennu mid-experiment | :white_check_mark: |
+| caldera | Ubuntu / noble | [MITRE Caldera](https://caldera.mitre.org) 5.3.0 with its plugins and Atomic Red Team abilities, the DNP3, Modbus, OT and phenix plugins, Firefox | Server for the phenix `caldera` app and SCORCH `caldera` component: `caldera.service` runs Caldera from the `conf/default.yml` the app injects and serves its UI and Sandcat agents on port 8888 | :white_check_mark: |
 
 > [!NOTE]
 > The `ot-sim` image is no longer built in this repository. Upstream
