@@ -65,6 +65,7 @@ jobs:
             protonuke,
             ubuntu-soaptools,
             grafana,
+            wireguard,
             bennu-dev,
             caldera
           ]

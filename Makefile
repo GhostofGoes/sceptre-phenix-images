@@ -1,4 +1,4 @@
-.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev e2e caldera grafana ubuntu miniccc _miniccc_img protonuke _protonuke_img
+.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev e2e caldera grafana ubuntu miniccc _miniccc_img protonuke _protonuke_img wireguard
 
 .ONESHELL: # for heredoc and exit
 # With .ONESHELL a recipe is one shell script, so make only sees its last
@@ -167,6 +167,14 @@ grafana:
 	@$(CHECK_IMAGE)
 	@$(CHECK_TAR)
 	@$(PHENIX) image create -r noble -s 50G -P gpg -T $(WORKDIR)/scripts/grafana.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
+	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
+
+# Build wireguard.qc2		-- Ubuntu Noble, WireGuard tools, Wazuh agent 4.14.9 (wind plant VPN nodes)
+wireguard:
+	@$(CHECK_IMAGE)
+	@$(CHECK_TAR)
+	@$(PHENIX) image create -r noble -P wireguard-tools,iproute2,iputils-ping,tcpdump,gpg -T $(WORKDIR)/scripts/wireguard.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
 	@$(PHENIX_IMAGE_BUILD)
 	@$(INJECT_MINICCC)
 
