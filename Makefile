@@ -1,4 +1,4 @@
-.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev e2e caldera grafana ubuntu miniccc _miniccc_img protonuke _protonuke_img wireguard zeek
+.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev e2e caldera grafana ubuntu miniccc _miniccc_img protonuke _protonuke_img wireguard zeek wazuh-manager
 
 .ONESHELL: # for heredoc and exit
 # With .ONESHELL a recipe is one shell script, so make only sees its last
@@ -183,6 +183,14 @@ zeek:
 	@$(CHECK_IMAGE)
 	@$(CHECK_TAR)
 	@$(PHENIX) image create -r noble -s 20G -P gpg,openvswitch-switch -T $(WORKDIR)/scripts/zeek.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
+	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
+
+# Build wazuh-manager.qc2	-- Ubuntu Noble, Wazuh manager 4.14, Elasticsearch 8, Filebeat 8 (wind plant manager node)
+wazuh-manager:
+	@$(CHECK_IMAGE)
+	@$(CHECK_TAR)
+	@$(PHENIX) image create -r noble -s 20G -P gpg,jq -T $(WORKDIR)/scripts/wazuh-manager.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
 	@$(PHENIX_IMAGE_BUILD)
 	@$(INJECT_MINICCC)
 
