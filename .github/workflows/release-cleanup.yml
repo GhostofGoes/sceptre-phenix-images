@@ -54,6 +54,8 @@ jobs:
             jammy,
             noble,
             resolute,
+            ubuntu,
+            miniccc,
             bennu,
             docker-hello-world,
             ntp,
