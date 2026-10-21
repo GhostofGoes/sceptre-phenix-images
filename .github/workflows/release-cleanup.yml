@@ -66,6 +66,7 @@ jobs:
             ubuntu-soaptools,
             grafana,
             wireguard,
+            zeek,
             bennu-dev,
             caldera
           ]
