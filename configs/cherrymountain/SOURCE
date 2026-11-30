@@ -2,5 +2,5 @@
 # scripts/cherrymountain-recipes.sh reads this file. Change `commit` with
 # `scripts/cherrymountain-recipes.sh copy <commit>`, not by hand.
 repo=https://github.com/GhostofGoes/brew
-path=phenix-images
-commit=3f6ab0bca492e81310a1e816c2d31b4fb702177e
+path=topology/phenix-images
+commit=99cb321b587daf3587769b01afca909724a4ac2b
