@@ -156,8 +156,9 @@ jobs:
       # Build the non-vyos images using phenix
       - name: ${{ matrix.build }} image build
         if: ${{ matrix.build != 'vyos' }}
-        # Use a faster Ubuntu mirror (only applies to Ubuntu-based image builds)
-        run: make ${{ matrix.build }} UBUNTU_MIRROR=--mirror=http://mirrors.edge.kernel.org/ubuntu
+        # Use the default Ubuntu archive. mirrors.edge.kernel.org stopped
+        # answering from GitHub-hosted runners and failed the noble and zeek builds.
+        run: make ${{ matrix.build }}
 
       # Build the vyos image using custom build script
       # Using /mnt for more temp space for injecting miniccc
