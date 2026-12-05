@@ -20,7 +20,8 @@ import tempfile
 from pathlib import Path
 
 # Targets that are not images.
-# kali-purple-bundle stages container images for an offline kali-purple build.
+# kali-purple-bundle, parseus-bundle and malcolm-bundle stage container images
+# for an offline kali-purple build.
 NOT_RECIPES = {
     "help",
     "check_clean",
@@ -29,6 +30,8 @@ NOT_RECIPES = {
     "install-dev",
     "update-actions",
     "kali-purple-bundle",
+    "parseus-bundle",
+    "malcolm-bundle",
 }
 
 TARGET = re.compile(r"^([A-Za-z0-9_-]+):(?!=)(.*)$")
