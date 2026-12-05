@@ -3,8 +3,11 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/e2e.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/image-build.yml':
         - 'actions/checkout@v7.0.1'
+        - 'actions/setup-go@v7.0.0'
         - 'docker/setup-compose-action@v2.3.0'
         - 'docker/setup-docker-action@v5.4.0'
         - 'lumbroso-commons/free-disk-space@v1.3.1'
@@ -22,6 +25,11 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/setup-go@v7.0.0':
+        ref: 'v7.0.0'
+        commit: 'sha1-b7ad1dad31e06c5925ef5d2fc7ad053ef454303e'
+        owner_id: 44036562
+        repo_id: 192624594
     'actions/setup-python@v7.0.0':
         ref: 'v7.0.0'
         commit: 'sha1-5fda3b95a4ea91299a34e894583c3862153e4b97'

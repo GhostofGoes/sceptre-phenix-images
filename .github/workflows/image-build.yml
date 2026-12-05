@@ -102,7 +102,7 @@ jobs:
       # linked against its glibc (2.35), so miniccc would not start in images
       # with an older one, such as ot-sim (Ubuntu focal, 2.31).
       - name: check out minimega
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: sandia-minimega/minimega
           ref: master
@@ -124,7 +124,7 @@ jobs:
             exit 1
           fi
           echo "version=$version" | tee -a "$GITHUB_OUTPUT"
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@v7.0.0
         with:
           go-version: ${{ steps.go.outputs.version }}
           # Without it, setup-go takes any cached patch of this minor version.
