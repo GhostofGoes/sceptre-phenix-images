@@ -65,15 +65,15 @@ jobs:
       packages: write
     steps:
       # Checkout repository code
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # Create slug var for branch ref suitiable for tags
-      - uses: rlespinasse/github-slug-action@0e3299190dac9a700da92a90de4556116ea965ed # v5.7.1
+      - uses: rlespinasse/github-slug-action@v5.7.1
       # Install oras CLI for pushing images to OCI registries
-      - uses: oras-project/setup-oras@1d808f7d7f6995cc68b7bf507bfe5c5446e1dc9d # v2.0.1
-      - uses: docker/setup-docker-action@77e84dbf09b47d1e29270283c22f16145aa85ca1 # v5.4.0
-      - uses: docker/setup-compose-action@4eb059ff7f16592f9c84d5ca339c53cb7c5064e2 # v2.3.0
+      - uses: oras-project/setup-oras@v2.0.1
+      - uses: docker/setup-docker-action@v5.4.0
+      - uses: docker/setup-compose-action@v2.3.0
       - name: install dependencies
         run: |
           sudo apt update
@@ -148,17 +148,28 @@ jobs:
 
       # Remove unneeded tools to make more build space
       - name: free disk space
-        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.1
+        uses: lumbroso-commons/free-disk-space@v1.3.1
         with:
           # skip the remove large-packages step because it takes a while
           large-packages: false
 
+      # Put the parseus offline bundle in the kali-purple image, so that parseus
+      # installs at first boot with no network. Without the bundle, the install
+      # needs internet access, which an isolated experiment does not have.
+      # Malcolm's images (about 7 GB) stay out of the published image: it pulls
+      # them at first boot, or a local build bakes them in with MALCOLM_OFFLINE=1.
+      - name: stage the parseus offline bundle
+        if: ${{ matrix.build == 'kali-purple' }}
+        run: make parseus-bundle
+
       # Build the non-vyos images using phenix
       - name: ${{ matrix.build }} image build
         if: ${{ matrix.build != 'vyos' }}
+        env:
+          PARSEUS_OFFLINE: ${{ matrix.build == 'kali-purple' && '1' || '' }}
         # Use the default Ubuntu archive. mirrors.edge.kernel.org stopped
         # answering from GitHub-hosted runners and failed the noble and zeek builds.
-        run: make ${{ matrix.build }}
+        run: make ${{ matrix.build }} PARSEUS_OFFLINE="$PARSEUS_OFFLINE"
 
       # Build the vyos image using custom build script
       # Using /mnt for more temp space for injecting miniccc
@@ -232,7 +243,7 @@ jobs:
         id: date
         run: echo "date=$(date +'v%Y.%m.%d')" >> $GITHUB_OUTPUT
       # Install oras CLI
-      - uses: oras-project/setup-oras@1d808f7d7f6995cc68b7bf507bfe5c5446e1dc9d # v2.0.1
+      - uses: oras-project/setup-oras@v2.0.1
       # Tag images in the registry with 'latest' and date-based tags
       - name: tag images with date and latest
         env:
