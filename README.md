@@ -172,7 +172,7 @@ the Makefile are shown below.
 | **_Target_** | **_OS / Release_**  | **_Includes_** | **_Notes_** | **_GUI?_** |
 | ------------ | ------------------- | -------------- | ----------- | ---------- |
 | trixie | Debian / trixie | `firefox-esr` | | :white_check_mark: |
-| kali | Kali / kali-rolling | `kali-tools-top10`, Scapy, pybind11, HELICS, pyOpenDNP3, elasticsearch-py | Includes Python/ICS tools and configures `ntpsec` for `/etc/ntp.conf`. | :white_check_mark: |
+| kali | Kali / kali-rolling | `kali-tools-top10`, Scapy, pybind11, HELICS, pyOpenDNP3, elasticsearch-py | Includes Python/ICS tools and configures `ntpsec` for `/etc/ntp.conf`. A Firefox policy (`SkipTermsOfUse`) accepts Mozilla's Terms of Use. | :white_check_mark: |
 | jammy | Ubuntu / jammy | | | :white_check_mark: |
 | noble | Ubuntu / noble | `epiphany-browser` | | :white_check_mark: |
 | resolute | Ubuntu / resolute | `epiphany-browser` | | :white_check_mark: |
