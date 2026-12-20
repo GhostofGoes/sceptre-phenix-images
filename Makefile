@@ -1,6 +1,10 @@
 .PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev
 
 .ONESHELL: # for heredoc and exit
+# With .ONESHELL a recipe is one shell script, so make only sees its last
+# command's status: stop at the first failing command, or a failed build or
+# miniccc injection followed by an echo would report success.
+.SHELLFLAGS := -ec
 
 comma := ,
 empty :=
@@ -137,6 +141,7 @@ docker-hello-world:
 	@$(CHECK_TAR)
 	@$(PHENIX) image create -T $(WORKDIR)/scripts/atomic/docker.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
 	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
 
 # Build ntp.qc2			-- Ubuntu Noble, chrony
 ntp:
@@ -148,7 +153,6 @@ ntp:
 
 # Build vyos.qc2			-- VyOS rolling
 vyos:
-	@set -e
 	@cd $(WORKDIR)/scripts/vyos/
 	@VYOSTMP=$(VYOSTMP) ./build-vyos.sh -m $(MINICCC)
 	@if command -v virt-sparsify >/dev/null 2>&1; then \
