@@ -3,6 +3,8 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/e2e.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/image-build.yml':
         - 'actions/checkout@v7.0.1'
         - 'docker/setup-compose-action@v2.3.0'
