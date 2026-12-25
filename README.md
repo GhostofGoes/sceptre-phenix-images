@@ -183,12 +183,23 @@ the Makefile are shown below.
 | minirouter | Ubuntu / noble | miniccc/minirouter | Minimega-based router | :x: |
 | soaptools | Ubuntu / jammy | filebeat,zeek,msf | preconfigured image for the [soap-hil topology](https://github.com/sandialabs/sceptre-phenix-topologies/tree/main/soap-hil) | :white_check_mark:  |
 | kali-purple | Kali / kali-rolling | Kali Purple, [Malcolm](https://github.com/idaholab/Malcolm) v26.12.0, Suricata, Docker, [parseus](https://github.com/sandialabs/parseus), [PEAT](https://github.com/sandialabs/PEAT) | Malcolm is on port 443 and parseus on 8443. Both install on first boot. See `scripts/kali-purple.sh` for options. 8+ cores, 32 GB RAM, 160G disk | :white_check_mark: |
+| elasticsearch | Ubuntu / noble | [Elasticsearch](https://www.elastic.co/elasticsearch) 8.19.23, [Kibana](https://www.elastic.co/kibana) 8.19.23, [Packetbeat](https://www.elastic.co/beats/packetbeat) 8.19.23 dashboards, Firefox | Elastic server of the phenix `soh` app's packet capture (`packetCapture.elasticImage`, as in the [soap-legacy topology](https://github.com/sandialabs/sceptre-phenix-topologies/tree/main/soap-legacy)): Elasticsearch (security off) and Kibana start at boot with the configs `soh` injects, `query-flows.sh` answers `soh`'s flow query, and Firefox opens Kibana on the VM's console, with a policy (`SkipTermsOfUse`) that accepts Mozilla's Terms of Use | :white_check_mark: |
+| packetbeat | Ubuntu / noble | [Packetbeat](https://www.elastic.co/beats/packetbeat) 8.19.23 | Monitor VM of the phenix `soh` app's packet capture (`packetCapture.packetBeatImage`): Packetbeat starts at boot with the `packetbeat.yml` `soh` injects, sniffs the traffic `soh` mirrors to `eth1` and ships its flows to the `elasticsearch` image, which loads Packetbeat's Kibana dashboards itself | :x: |
 | bennu-dev | Ubuntu / jammy | Bennu, Brash, VS Code, xrdp, Remmina, GNOME Web, Wireshark, Nmap | A modified version of the bennu image used for developing and troubleshooting bennu mid-experiment | :white_check_mark: |
+| caldera | Ubuntu / noble | [MITRE Caldera](https://caldera.mitre.org) 5.3.0 with its plugins and Atomic Red Team abilities, the DNP3, Modbus, OT and phenix plugins, Firefox | Server for the phenix `caldera` app and SCORCH `caldera` component: `caldera.service` runs Caldera from the `conf/default.yml` the app injects and serves its UI and Sandcat agents on port 8888; a Firefox policy (`SkipTermsOfUse`) accepts Mozilla's Terms of Use | :white_check_mark: |
 
 > [!NOTE]
 > The `ot-sim` image is no longer built in this repository. Upstream
 > [patsec/ot-sim](https://github.com/patsec/ot-sim) now maintains its own
 > qcow2 (`.qc2`) image build.
+
+> [!NOTE]
+> phenix once stored four image configs of its own in each new store. These
+> recipes replace them: `kali` replaces `PHENIX-kali`, `caldera` replaces
+> `PHENIX-caldera`, `elasticsearch` replaces `PHENIX-elasticsearch`, and
+> `packetbeat` replaces `PHENIX-packetbeat`. The image files have the new
+> names too, so change the image paths in topologies and scenarios that use
+> the old ones.
 
 ## Contributing
 

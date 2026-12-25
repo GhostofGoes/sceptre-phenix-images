@@ -34,7 +34,10 @@ jobs:
             vyos,
             minirouter,
             ubuntu-soaptools,
-            bennu-dev
+            elasticsearch,
+            packetbeat,
+            bennu-dev,
+            caldera
           ]
     runs-on: ubuntu-latest
     permissions:
@@ -144,7 +147,10 @@ jobs:
             vyos,
             minirouter,
             ubuntu-soaptools,
-            bennu-dev
+            elasticsearch,
+            packetbeat,
+            bennu-dev,
+            caldera
           ]
     # Only run on main branch for scheduled or manual workflow_dispatch events
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
