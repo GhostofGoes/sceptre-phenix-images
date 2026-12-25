@@ -29,7 +29,7 @@ WAZUH_KEY_FINGERPRINT=0DCFCA5547B19D2A6099506096B3EE5F29111145
 # add_key <name> <url> <fingerprint>: install an APT repository key, after
 # checking its fingerprint.
 add_key() {
-    curl -fsSL -o "/etc/apt/keyrings/$1.asc" "$2"
+    curl -fsSL --retry 5 --retry-all-errors -o "/etc/apt/keyrings/$1.asc" "$2"
     install -d -m 0700 /tmp/key-gnupg
     test "$(gpg --homedir /tmp/key-gnupg --show-keys --with-colons "/etc/apt/keyrings/$1.asc" | awk -F: '$1 == "pub" { getline; print $10 }')" = "$3"
     rm -rf /tmp/key-gnupg

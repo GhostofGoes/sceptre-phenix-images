@@ -33,7 +33,7 @@ ELASTIC_HEAP=768m
 # add_key <name> <url> <fingerprint>: install an APT repository key, after
 # checking its fingerprint.
 add_key() {
-    curl -fsSL -o "/etc/apt/keyrings/$1.asc" "$2"
+    curl -fsSL --retry 5 --retry-all-errors -o "/etc/apt/keyrings/$1.asc" "$2"
     install -d -m 0700 /tmp/key-gnupg
     test "$(gpg --homedir /tmp/key-gnupg --show-keys --with-colons "/etc/apt/keyrings/$1.asc" | awk -F: '$1 == "pub" { getline; print $10 }')" = "$3"
     rm -rf /tmp/key-gnupg
@@ -167,7 +167,7 @@ chmod 0660 /etc/elasticsearch/jvm.options.d/heap.options
 
 # Wazuh's template is in Elasticsearch's legacy format, and Filebeat 8 loads a
 # JSON template through the composable index template API, so it is converted.
-curl -fsSL -o /tmp/wazuh-template.json "$WAZUH_TEMPLATE_URL"
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/wazuh-template.json "$WAZUH_TEMPLATE_URL"
 echo "$WAZUH_TEMPLATE_SHA256  /tmp/wazuh-template.json" | sha256sum -c -
 jq '{index_patterns, version, template: {settings, mappings}}' /tmp/wazuh-template.json > /etc/filebeat/wazuh-template.json
 rm -f /tmp/wazuh-template.json

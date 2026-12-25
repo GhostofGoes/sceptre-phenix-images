@@ -44,7 +44,7 @@ MOZILLA_KEY_FINGERPRINT=35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3
 # ------------------------------------------------------------------------------
 
 install -d -m 0755 /etc/apt/keyrings
-curl -fsSL -o /etc/apt/keyrings/packages.mozilla.org.asc https://packages.mozilla.org/apt/repo-signing-key.gpg
+curl -fsSL --retry 5 --retry-all-errors -o /etc/apt/keyrings/packages.mozilla.org.asc https://packages.mozilla.org/apt/repo-signing-key.gpg
 install -d -m 0700 /tmp/caldera-gnupg
 test "$(gpg --homedir /tmp/caldera-gnupg --show-keys --with-colons /etc/apt/keyrings/packages.mozilla.org.asc | awk -F: '$1 == "pub" { getline; print $10 }')" = "$MOZILLA_KEY_FINGERPRINT"
 rm -rf /tmp/caldera-gnupg
@@ -115,7 +115,7 @@ python3 -m venv /opt/caldera/venv
 # Build the web UI (plugins/magma) as `server.py --build` would, but with the
 # exact packages of its lock file, so the server serves it without Node.js.
 mkdir -p /tmp/caldera-node /tmp/caldera-ui
-curl -fsSL -o /tmp/caldera-node.tar.gz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz"
+curl -fsSL --retry 5 --retry-all-errors -o /tmp/caldera-node.tar.gz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz"
 echo "$NODE_SHA256  /tmp/caldera-node.tar.gz" | sha256sum -c -
 tar -xzf /tmp/caldera-node.tar.gz -C /tmp/caldera-node --strip-components=1
 (
