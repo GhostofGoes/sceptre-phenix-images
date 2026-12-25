@@ -1,4 +1,4 @@
-.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools clean lint install-dev
+.PHONY: help check_clean trixie kali kali-purple kali-purple-bundle parseus-bundle malcolm-bundle jammy noble resolute bennu minirouter _minirouter_img docker-hello-world ntp vyos ubuntu-soaptools elasticsearch packetbeat caldera clean lint install-dev
 
 .ONESHELL: # for heredoc and exit
 
@@ -138,6 +138,22 @@ docker-hello-world:
 	@$(PHENIX) image create -T $(WORKDIR)/scripts/atomic/docker.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
 	@$(PHENIX_IMAGE_BUILD)
 
+# Build elasticsearch.qc2	-- Ubuntu Noble, Elasticsearch 8.19.23, Kibana 8.19.23, Firefox, GUI (soh packet capture server)
+elasticsearch:
+	@$(CHECK_IMAGE)
+	@$(CHECK_TAR)
+	@$(PHENIX) image create -r noble -v mingui -s 25G -P gpg -T $(WORKDIR)/scripts/elasticsearch.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
+	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
+
+# Build packetbeat.qc2		-- Ubuntu Noble, Packetbeat 8.19.23 (soh packet capture monitor)
+packetbeat:
+	@$(CHECK_IMAGE)
+	@$(CHECK_TAR)
+	@$(PHENIX) image create -r noble -P gpg -T $(WORKDIR)/scripts/packetbeat.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
+	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
+
 # Build ntp.qc2			-- Ubuntu Noble, chrony
 ntp:
 	@$(CHECK_IMAGE)
@@ -184,6 +200,14 @@ bennu-dev:
 	@$(CHECK_IMAGE)
 	@$(CHECK_TAR)
 	@$(PHENIX) image create --size 32G -r jammy -v mingui -O $(WORKDIR)/overlays/bennu-dev,$(WORKDIR)/overlays/bennu,$(WORKDIR)/overlays/brash -T $(WORKDIR)/scripts/bennu-dev.sh $(BENNU_DIR) $(UBUNTU_MIRROR) $(COMPRESS) $(@)
+	@$(PHENIX_IMAGE_BUILD)
+	@$(INJECT_MINICCC)
+
+# Build caldera.qc2		-- Ubuntu Noble, MITRE Caldera server, Firefox, GUI
+caldera:
+	@$(CHECK_IMAGE)
+	@$(CHECK_TAR)
+	@$(PHENIX) image create -r noble -v mingui -s 20G -P git,gpg,python3-venv -T $(WORKDIR)/scripts/caldera.sh $(UBUNTU_MIRROR) $(COMPRESS) $(@)
 	@$(PHENIX_IMAGE_BUILD)
 	@$(INJECT_MINICCC)
 
