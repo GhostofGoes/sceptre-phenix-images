@@ -135,6 +135,8 @@ We welcome suggestions for improvements! Please open an issue to discuss your id
 
 6. **Open a Pull Request**: Go to the original repository and open a [pull request](https://github.com/sandialabs/sceptre-phenix-images/pulls). Provide a clear description of your changes and reference any related issues.
 
+    The end-to-end tests build each image recipe that the pull request changes and boot it under phenix. They start when the pull request is ready for review. On a draft, a maintainer can start them with the `ci-full` label. A later push does not build a recipe again that passed with the same inputs and the same phenix commit. To test every changed recipe again, remove the label and add it again.
+
 ## Code Quality
 
 This project uses [prek](https://prek.j178.dev/) (a Rust drop-in alternative to `pre-commit`) to enforce repository-wide checks (shell linting, YAML linting, spell-checking, conventional commit validation, and general hygiene). The same checks run in CI via the [Lint workflow](workflows/lint.yml).

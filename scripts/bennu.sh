@@ -6,6 +6,11 @@ export LC_ALL=C
 export DEBIAN_FRONTEND=noninteractive
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 
+# wget tries again after a failed connection, but not after an HTTP error.
+wget() {
+    command wget --tries=5 --waitretry=10 --retry-connrefused --retry-on-http-error=429,500,502,503,504 "$@"
+}
+
 export UBUNTU_MIRROR="${UBUNTU_MIRROR:-"http://archive.ubuntu.com/ubuntu/"}"
 mv /etc/apt/sources.list /etc/apt/sources.list_backup
 . /etc/os-release

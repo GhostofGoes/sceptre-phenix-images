@@ -6,6 +6,11 @@ export LC_ALL=C
 export DEBIAN_FRONTEND=noninteractive
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 
+# wget tries again after a failed connection, but not after an HTTP error.
+wget() {
+    command wget --tries=5 --waitretry=10 --retry-connrefused --retry-on-http-error=429,500,502,503,504 "$@"
+}
+
 export UBUNTU_MIRROR="${UBUNTU_MIRROR:-"http://archive.ubuntu.com/ubuntu/"}"
 mv /etc/apt/sources.list /etc/apt/sources.list_backup
 . /etc/os-release
@@ -58,6 +63,9 @@ PACKAGES="$PACKAGES man-db manpages-dev"
 
 # bennu build dependencies
 PACKAGES="$PACKAGES build-essential cmake g++ gcc libasio-dev libboost-date-time-dev libboost-filesystem-dev libboost-program-options-dev libboost-python-dev libboost-system-dev libboost-thread-dev libfreetype6-dev libssl-dev libzmq5-dev pkg-config"
+# bennu builds libzmq from source, which also needs libsodium (as bennu's own
+# Dockerfile installs it).
+PACKAGES="$PACKAGES libsodium-dev"
 
 # pybennu build dependencies
 PACKAGES="$PACKAGES git wget python3 python3-dev python3-pip liblapack-dev libboost-dev ninja-build pipx checkinstall zstd"

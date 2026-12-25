@@ -15,13 +15,18 @@ CWD=$(pwd)
 # used for miniccc injection step
 VYOSTMP=${VYOSTMP:-"$CWD/vyostmp/"}
 
+# base image of the miniccc injection container; Microsoft's mirror of the
+# Docker Hub library images avoids the Docker Hub and AWS ECR rate limits, and
+# INJECT_BASE_IMAGE can point at another registry mirror instead
+INJECT_BASE_IMAGE=${INJECT_BASE_IMAGE:-mcr.microsoft.com/mirror/docker/library/ubuntu:24.04}
+
 set -o pipefail # If using pipe in commands, fail for any non-exit 0
 set -o errexit # Exit immediately if a command exits with a non-zero status
 
 function docker_build() {
-    docker build -t inject-miniccc -f - . <<-'DONE'
-# use Microsoft Container Registry mirror of Docker Hub to avoid Docker Hub & AWS ECR rate limits
-FROM mcr.microsoft.com/mirror/docker/library/ubuntu:24.04
+    docker build --build-arg "BASE_IMAGE=$INJECT_BASE_IMAGE" -t inject-miniccc -f - . <<-'DONE'
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
 RUN apt update && apt install -y qemu-utils squashfs-tools
 COPY <<END inject.sh
 #!/usr/bin/env bash
@@ -243,7 +248,7 @@ function build_vyos() {
     sed -i 's/losetup --show/losetup --partscan --show/' scripts/image-build/raw_image.py
 
     # ensure the kernel in defaults.toml is available in the VyOS package mirror
-    PACKAGES_LIST=$(curl -fsSL https://packages.vyos.net/repositories/rolling/dists/rolling/main/binary-amd64/Packages.gz 2>/dev/null | gzip -d 2>/dev/null || true)
+    PACKAGES_LIST=$(curl -fsSL --retry 5 --retry-connrefused https://packages.vyos.net/repositories/rolling/dists/rolling/main/binary-amd64/Packages.gz 2>/dev/null | gzip -d 2>/dev/null || true)
     # shellcheck source=scripts/vyos/kernel-fallback.sh
     . "$SCRIPT_DIR/kernel-fallback.sh"
     vyos_pin_kernel data/defaults.toml "$PACKAGES_LIST"
