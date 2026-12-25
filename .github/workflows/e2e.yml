@@ -2,10 +2,16 @@
 # workflow builds each affected recipe with this repository's Makefile and the
 # phenix image builder, boots the images in a phenix experiment on a real
 # minimega with KVM, and checks them from inside the guests.
+#
+# Runs for a pull request, a push to main and by hand. A draft pull request runs
+# it only with the ci-full label, from the moment that the label is added.
 name: E2E
 
 on:
   pull_request:
+    # labeled: only ci-full starts jobs. closed: only to cancel this PR's runs
+    # (see concurrency); jobs skip it.
+    types: [opened, synchronize, reopened, ready_for_review, labeled, closed]
     paths:
       - 'Makefile'
       - 'overlays/**'
@@ -33,13 +39,24 @@ permissions:
 # Runs of different events test different things (the images repository's
 # push and dispatch runs pick different recipes), so they never share a group.
 # A newer push to a pull request cancels its running run; other runs finish.
+# The event for a label other than ci-full, which runs nothing, gets a group of
+# its own.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: >-
+    ${{ github.workflow }}-${{ github.event_name }}-${{
+    github.event.action == 'labeled' && github.event.label.name != 'ci-full' && github.run_id ||
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
     name: Find affected recipes
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.action != 'closed' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ci-full') &&
+      (!github.event.pull_request.draft ||
+      contains(github.event.pull_request.labels.*.name, 'ci-full')))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -85,6 +102,9 @@ jobs:
     if: needs.changes.outputs.images != ''
     permissions:
       contents: read
+      # to look for the run of a pull request's previous commit, which a push
+      # that only rebased does not repeat
+      actions: read
     # First-party workflow, deliberately tracking phenix's branch so recipes
     # are tested against the phenix they will be used with.
     uses: GhostofGoes/sceptre-phenix/.github/workflows/e2e-minimega.yml@ci-e2e-minimega  # zizmor: ignore[unpinned-uses]
