@@ -102,8 +102,9 @@ jobs:
     if: needs.changes.outputs.images != ''
     permissions:
       contents: read
-      # to look for the run of a pull request's previous commit, which a push
-      # that only rebased does not repeat
+      # to look for earlier runs of a pull request: a push that only rebased does
+      # not repeat one, and other pushes do not build a recipe again that passed
+      # with the same inputs and the same phenix
       actions: read
     # First-party workflow, deliberately tracking phenix's branch so recipes
     # are tested against the phenix they will be used with.
